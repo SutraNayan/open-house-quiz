@@ -1,0 +1,49 @@
+// Cloudflare settings. Follow docs/setup.md before the first deploy.
+{
+  "name": "open-house-quiz",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "build": {
+    // Wrangler runs the core tests before every upload. A failed test stops the release.
+    "command": "sh ../scripts/verify.sh",
+    "cwd": ".",
+    "watch_dir": ["src", "../quiz"]
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only sign-up requests run the Worker. Pages, images and fonts are static files.
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "open-house-quiz-signups",
+      // Replace with the ID printed by: npx wrangler d1 create open-house-quiz-signups
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "SIGNUP_RATE_LIMIT",
+      // Any whole number that no other rate limit in your Cloudflare account uses.
+      "namespace_id": "1001",
+      "simple": { "limit": 15, "period": 60 }
+    }
+  ],
+  // Optional lead emails. Set up a sender (docs/setup.md, step 5), then uncomment both blocks.
+  // "send_email": [
+  //   { "name": "SIGNUP_ALERTS", "allowed_sender_addresses": ["quiz@alerts.example.com"] }
+  // ],
+  // "vars": {
+  //   "SIGNUP_ALERT_FROM": "quiz@alerts.example.com",
+  //   "SIGNUP_ALERT_DB_URL": "https://dash.cloudflare.com/"
+  // },
+  // Optional custom domain.
+  // "routes": [{ "pattern": "quiz.example.com", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}

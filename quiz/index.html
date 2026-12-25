@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14213d">
+  <title>OH! | Open House Buyer Quiz</title>
+  <link rel="stylesheet" href="quiz.css?v=1">
+  <script src="agent.js?v=1" defer></script>
+  <script src="housing-options.js?v=1" defer></script>
+  <script src="demo.js?v=1" defer></script>
+  <script src="share-card.js?v=1" defer></script>
+  <script src="quiz.js?v=1" defer></script>
+</head>
+<body>
+  <div id="quiz-app" class="app">
+    <header class="masthead">
+      <button type="button" class="masthead-back" id="quiz-back" data-action="back" aria-label="Previous question" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span class="brand-name">OH<span class="brand-bang">!</span></span>
+      <span class="demo-indicator" id="demo-indicator" hidden>Demo</span>
+      <div id="quiz-progress" class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-valuetext="Question 1 of 6">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </header>
+    <main class="quiz-main" aria-label="OH! open house buyer quiz">
+      <section class="screen" id="quiz-screen" aria-label="Open house quiz"></section>
+      <div class="sr-only" id="quiz-announcement" aria-live="polite" aria-atomic="true"></div>
+    </main>
+    <!-- agent.js fills in every element marked data-agent. -->
+    <footer class="brokerage" aria-label="Brokerage and contact">
+      <!-- Quiz and sample-request screens: the compact footer. -->
+      <div class="quiz-footer">
+        <div class="quiz-footer-marks">
+          <strong class="brokerage-name" data-agent="brokerage"></strong>
+          <img class="quiz-footer-eho" src="assets/equal-housing.png" width="388" height="400" alt="Equal Housing Opportunity">
+        </div>
+        <p class="quiz-footer-credit">An open house quiz from <strong data-agent="name"></strong></p>
+      </div>
+      <!-- Results, the buying plan and live sign-up: the full contact footer. -->
+      <div class="brokerage-badge">
+        <div class="brokerage-logos">
+          <div><strong class="brokerage-name" data-agent="brokerage"></strong></div>
+          <div><img src="assets/equal-housing.png" width="388" height="400" alt="Equal Housing Opportunity"></div>
+        </div>
+        <div class="footer-identity">
+          <strong data-agent="name"></strong>
+          <span data-agent="title"></span>
+          <span data-agent="license"></span>
+        </div>
+        <div class="brokerage-contacts">
+          <a data-agent-phone="directPhone"><span>Direct</span><strong data-agent="directPhone"></strong></a>
+          <a data-agent-phone="officePhone"><span>Office</span><strong data-agent="officePhone"></strong></a>
+        </div>
+      </div>
+      <p class="ownership"><span data-agent="disclosure"></span> <span aria-hidden="true">·</span> <a data-agent-privacy target="_blank" rel="noopener noreferrer">Privacy</a></p>
+    </footer>
+  </div>
+  <dialog id="result-card" class="share-dialog card-dialog" aria-labelledby="result-card-title">
+    <header>
+      <h2 id="result-card-title">Your share card</h2>
+      <form method="dialog">
+        <button class="action close-card" aria-label="Close share card" autofocus>×</button>
+      </form>
+    </header>
+    <p data-card-status role="status"></p>
+    <img width="1080" height="1350" alt="" hidden>
+    <div class="actions">
+      <button class="action primary" data-share-image type="button" hidden>Share image</button>
+      <a class="action secondary" data-save-image hidden>Save image</a>
+    </div>
+  </dialog>
+</body>
+</html>

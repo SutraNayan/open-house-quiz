@@ -1,0 +1,23 @@
+{
+  "name": "open-house-quiz",
+  "version": "1.0.0",
+  "description": "A phone-first quiz that tells open house visitors what kind of buyer they are.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "scripts": {
+    "lint": "eslint quiz worker/src tests playwright.config.mjs eslint.config.mjs --max-warnings 0",
+    "verify": "npm run lint && sh scripts/verify.sh",
+    "test:browser": "sh worker/build.sh && playwright test",
+    "start": "python3 -m http.server 8001 --bind 127.0.0.1 --directory quiz"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "eslint": "10.16.0",
+    "globals": "17.14.0"
+  }
+}
