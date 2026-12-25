@@ -27,7 +27,7 @@ npx wrangler@4 d1 migrations apply open-house-quiz-signups --local
 npx wrangler@4 dev --local --port 8787
 ```
 
-Open <http://127.0.0.1:8787> and send a test sign-up. It goes to a local test database and never reaches the live one.
+Leave that window open, paste `http://127.0.0.1:8787` into your browser and send a test sign-up. It goes to a local test database and never reaches the live one.
 
 ## 4. Publish
 

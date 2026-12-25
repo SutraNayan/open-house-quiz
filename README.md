@@ -54,7 +54,7 @@ The quiz runs entirely on the visitor's phone. The server is used only when some
 
 ## Try it on your computer
 
-You need [Node.js](https://nodejs.org/) 22.13 or later and Python 3.
+Just want to play it? Use the [live demo](https://quiz.sutradharrealty.com/?demo=1). To run your own copy, you need [Node.js](https://nodejs.org/) 22.13 or later and Python 3.
 
 ```sh
 git clone https://github.com/SutraNayan/open-house-quiz.git
@@ -63,7 +63,7 @@ npm ci
 npm start
 ```
 
-Open <http://127.0.0.1:8001/?demo=1>. Demo mode uses a sample contact and sends nothing.
+Leave that window open and paste this address into your browser: `http://127.0.0.1:8001/?demo=1`. It works only on your computer, and only while `npm start` is running. Demo mode uses a sample contact and sends nothing.
 
 To run the tests:
 
