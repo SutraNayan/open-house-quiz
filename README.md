@@ -31,7 +31,7 @@ I'm a REALTOR® in Atlanta. I wanted something visitors could enjoy on their pho
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     QR[QR code] --> Quiz[Quiz on the phone]
     Quiz --> Result[Buyer type and share card]
     Quiz -. only if they sign up .-> Worker[Cloudflare Worker]
